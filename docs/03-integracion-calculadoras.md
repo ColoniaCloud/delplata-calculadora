@@ -1,0 +1,45 @@
+# Integración de delplata-tools en el storefront
+
+**Fecha:** 2026-11-25 · **Origen:** `delplata-boop/delplata-tools` @ `90dd4d4` (Next 14 / React 18 / Tailwind 3)
+**Destino:** este repo (Next 15 / React 19 / Tailwind 4), ruta `/calculadora`. **Un solo build y un solo deploy.**
+
+## Dónde quedó cada cosa
+
+| Antes (repo tools) | Ahora |
+|---|---|
+| `src/app/(tools)/*` | `src/app/calculadora/(tools)/*` → `/calculadora`, `/calculadora/rendimiento`, `/ec-ph`, `/riego-nutrientes`, `/selector-genetica`, `/historial`, `/share/[id]` |
+| `src/app/api/{calculate,genetics}` | `src/app/calculadora/api/*` → `/calculadora/api/calculate`, `/calculadora/api/genetics` |
+| `src/{components,config,lib,store,types,tests}` | `src/features/tools/*` (imports con alias `@/features/tools/...`) |
+| `src/app/globals.css` + `tailwind.config.ts` | `src/features/tools/tools-theme.css` (utilidades, importado desde `app/globals.css`) + `tools.css` (variables, solo dentro de `.tools-scope`) |
+| `src/app/layout.tsx` (metadata) | `src/app/calculadora/layout.tsx` |
+| `src/middleware.ts` | `src/middleware.ts` con `matcher: /calculadora/:path*` (anti-scrapers, rate limit de la API, X-Robots-Tag) |
+| `public/*` | `public/calculadora/*` |
+| `scripts/sync_delplata.py` | `scripts/tools/sync_delplata.py` |
+
+## Cambios hechos al portar
+
+- **basePath:** ya no se usa el `basePath` de Next. `BASE_PATH = "/calculadora"` está fijo en `features/tools/lib/base-path.ts`, y todos los `href`/`router.push` internos se reescribieron con el prefijo. `NEXT_PUBLIC_BASE_PATH` ya no hace falta.
+- **Rutas protegidas** (`auth-routes.ts`): ahora llevan el prefijo `/calculadora/...`.
+- **Marca:** esmeralda → lima `#8DDC0B`, ámbar/gold → magenta `#EB5183`, fondo `#0C0C0E`. Los tokens de la suite solo existen dentro de `.tools-scope`.
+- **Layout:** header y footer del sitio arriba y abajo. El header de la suite queda como sub-navegación sticky debajo del principal. Se quitó el footer propio y el asistente "¿Cultivamos?" se oculta en `/calculadora` (la barra inferior mobile ocupa ese lugar).
+- **TypeScript estricto** (`noUncheckedIndexedAccess`): se agregaron aserciones `!` en ~35 accesos indexados que la lógica original ya garantizaba. No cambia el comportamiento.
+- **Lint:** `no-explicit-any` y `prefer-const` bajan a warning solo en el código heredado (deuda de tipado anotada).
+- **Tests:** los 52 tests originales + 1 de middleware (actualizado a las rutas nuevas) corren con `pnpm test` (vitest). **53/53 en verde.**
+
+## Variables de entorno
+
+En `.env.local` (no versionado) están las de Firebase de pruebas:
+
+```
+NEXT_PUBLIC_FIREBASE_API_KEY / AUTH_DOMAIN / PROJECT_ID / STORAGE_BUCKET / MESSAGING_SENDER_ID / APP_ID
+```
+
+En producción hay que agregarlas al entorno del deploy (son públicas por diseño de Firebase; la seguridad está en `firestore.rules`).
+
+## Pendientes
+
+- **Firebase Auth:** agregar el dominio final (y el de staging) en *Authorized domains* de Firebase. Si se usa `signInWithRedirect` en iOS detrás de Nginx, mantener el proxy `/__/auth` que documenta `DOCUMENTACION_TECNICA_SERVIDOR.md` del repo original.
+- **Nginx:** el bloque `location ^~ /calculadora` que apuntaba al proceso aparte ya no hace falta: todo lo sirve el storefront.
+- **Rate limit:** es en memoria y por instancia. Con varias instancias, moverlo a Redis o Upstash.
+- **Sitemap y `llms.txt`:** el repo tenía su propio `sitemap.ts`. Cuando exista el sitemap del storefront, sumar `/calculadora`.
+- **Firestore → Payload:** el historial de cálculos podría migrar a Payload (colección `calculations`) cuando exista; ver el plan de Payload.

@@ -1,0 +1,47 @@
+/* Tokens de la suite como utilidades de Tailwind. Importado desde app/globals.css
+   (Tailwind 4 solo genera utilidades en la hoja principal). Valores en tools.css. */
+
+@theme inline {
+  --color-background: hsl(var(--t-background));
+  --color-foreground: hsl(var(--t-foreground));
+  --color-surface: hsl(var(--t-surface));
+  --color-surface-raised: hsl(var(--t-surface-raised));
+  --color-surface-card: hsl(var(--t-surface-card));
+  --color-border: hsl(var(--t-border));
+  --color-input: hsl(var(--t-border));
+  --color-ring: hsl(var(--t-primary));
+  --color-card: hsl(var(--t-surface));
+  --color-card-foreground: hsl(var(--t-foreground));
+  --color-popover: hsl(var(--t-popover));
+  --color-popover-foreground: hsl(var(--t-foreground));
+  --color-primary: hsl(var(--t-primary));
+  --color-primary-foreground: hsl(var(--t-primary-foreground));
+  --color-primary-hover: hsl(var(--t-primary-hover));
+  --color-gold: hsl(var(--t-gold));
+  --color-gold-foreground: hsl(var(--t-gold-foreground));
+  --color-gold-hover: hsl(var(--t-gold-hover));
+  --color-gold-light: hsl(var(--t-gold-light));
+  --color-accent-gold: hsl(var(--t-gold));
+  --color-secondary: hsl(var(--t-muted));
+  --color-secondary-foreground: hsl(var(--t-foreground));
+  --color-muted: hsl(var(--t-muted));
+  --color-muted-foreground: hsl(var(--t-muted-foreground));
+  --color-accent: hsl(var(--t-muted));
+  --color-accent-foreground: hsl(var(--t-foreground));
+  --color-destructive: hsl(var(--t-destructive));
+  --color-destructive-foreground: hsl(var(--t-foreground));
+
+  --animate-pulse-glow: pulse-glow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 15px rgba(141, 220, 11, 0.4));
+  }
+  50% {
+    opacity: 0.7;
+    filter: drop-shadow(0 0 5px rgba(141, 220, 11, 0.2));
+  }
+}

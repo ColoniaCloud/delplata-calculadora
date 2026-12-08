@@ -1,0 +1,7 @@
+# Normalize line endings: LF in the repo and on checkout, regardless of core.autocrlf.
+# Matches Prettier's default endOfLine ("lf") so `pnpm format` never rewrites whole files.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.ico binary

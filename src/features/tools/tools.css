@@ -1,0 +1,105 @@
+/* Suite agronómica — tokens del ex repo delplata-tools (Tailwind 3 → 4).
+   Las utilidades semánticas (bg-surface, text-primary, border-border, text-gold…)
+   leen variables definidas SOLO dentro de .tools-scope, así no afectan al storefront.
+   Rebrand: esmeralda → lima Del Plata, ámbar "gold" → magenta Del Plata. */
+
+.tools-scope {
+  --t-background: 240 8% 5%; /* #0C0C0E ink */
+  --t-foreground: 60 9% 97%;
+  --t-surface: 216 10% 10%; /* #16181B ink-2 */
+  --t-surface-raised: 214 9% 15%; /* #23262A ink-3 */
+  --t-surface-card: 216 10% 12%;
+  --t-popover: 216 10% 11%;
+  --t-border: 210 8% 20%; /* #2E3236 */
+  --t-primary: 84 91% 45%; /* #8DDC0B lima */
+  --t-primary-foreground: 240 8% 5%;
+  --t-primary-hover: 84 91% 52%;
+  --t-gold: 340 79% 62%; /* #EB5183 magenta */
+  --t-gold-foreground: 0 0% 100%;
+  --t-gold-hover: 340 60% 50%;
+  --t-gold-light: 340 90% 94%;
+  --t-muted: 214 9% 15%;
+  --t-muted-foreground: 113 4% 64%; /* #A1A8A0 fog */
+  --t-destructive: 0 68% 54%;
+  --radius: 0.875rem;
+
+  min-height: 70vh;
+  color: hsl(var(--t-foreground));
+  background-color: hsl(var(--t-background));
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(141, 220, 11, 0.07) 0%, transparent 50%),
+    radial-gradient(circle at 100% 100%, rgba(235, 81, 131, 0.05) 0%, transparent 40%);
+  /* Protección de contenido de la suite (como en el deploy original). */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+
+  & :where(*) {
+    border-color: hsl(var(--t-border));
+  }
+  & :where(input, textarea, select) {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+  /* Selección y foco con la marca */
+  & ::selection {
+    background: hsl(var(--t-primary) / 0.25);
+    color: hsl(var(--t-primary));
+  }
+}
+
+.safe-area-pb {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+input[type="number"].no-spinner::-webkit-inner-spin-button,
+input[type="number"].no-spinner::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"].no-spinner {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+input[type="range"].touch-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 0.625rem;
+  border-radius: 9999px;
+  background: #27272a;
+  cursor: pointer;
+}
+input[type="range"].touch-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: currentColor;
+  border: 3px solid #0c0c0e;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25), 0 2px 6px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+}
+input[type="range"].touch-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: currentColor;
+  border: 3px solid #0c0c0e;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25), 0 2px 6px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+}
+
+.glow-primary {
+  box-shadow: 0 0 25px -5px rgba(141, 220, 11, 0.3);
+}
+.glow-gold {
+  box-shadow: 0 0 25px -5px rgba(235, 81, 131, 0.3);
+}
+.glass-panel {
+  background: rgba(22, 24, 27, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}

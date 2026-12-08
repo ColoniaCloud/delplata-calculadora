@@ -1,0 +1,22 @@
+# Del Plata Seeds — Calculadoras de Cultivo Indoor y Exterior
+
+> Suite web gratuita de herramientas agronómicas desarrollada por Del Plata Seeds (Argentina) para planificar cultivos en indoor y exterior con modelos realistas, sin números inflados.
+
+- URL pública principal: https://delplataseeds.com/calculadora
+- Tienda y catálogo oficial: https://delplataseeds.com/
+- Idioma: Español (es-AR)
+- Costo de uso: 100% gratuito (acceso mediante inicio de sesión con Google para habilitar las calculadoras y guardar hasta 20 simulaciones en la nube).
+
+## Herramientas incluidas
+
+1. **Calculadora de Rendimiento**: Estima gramos secos totales, por m², por planta y por watt (g/W) en cultivo indoor (LED, HPS, CMH) y exterior estacional. Aplica un techo biológico realista de 800 g/m², ajuste por volumen de maceta, densidad de plantas, sustrato, control ambiental y técnicas de entrenamiento (LST, SCROG, poda apical).
+2. **Calculadora de EC y pH**: Determina rangos óptimos de conductividad eléctrica (en mS/cm, ppm 500 o ppm 700) y pH según etapa fenológica y sustrato (tierra, fibra de coco, hidroponía). Incluye ajuste automático de -20% de EC para variedades autoflorecientes, análisis de agua dura, control de drenaje (runoff) y guía gradual de corrección de pH.
+3. **Calculadora de Riego y Nutrientes**: Calcula litros por planta, volumen total del lote y frecuencia de riego según maceta (1 a 100 L), sustrato, tamaño de planta y clima (temperatura y humedad relativa). Genera un calendario semanal completo de 12 semanas con tablas de Biobizz, Plagron, Canna, Advanced Nutrients y línea genérica, aplicando por defecto la Dosis de Seguridad al 65% para prevenir sobrefertilización. Permite exportar a calendario (.ics), imprimir/PDF y copiar el plan completo.
+4. **Selector de Genéticas**: Compara +250 variedades (feminizadas y autoflorecientes) según objetivo, efecto, niveles de THC y CBD, perfil de terpenos, aromas, altura disponible y tiempo de floración, integrándose directamente con la calculadora de rendimiento.
+
+## Preguntas frecuentes resumidas
+
+- **¿Es gratis?** Sí, el uso de las 4 calculadoras y el guardado de hasta 20 simulaciones en historial es completamente gratuito.
+- **¿Qué es la Dosis de Seguridad al 65%?** Es una reducción preventiva sobre la dosis máxima del fabricante pensada para evitar sobrefertilización y bloqueo de sales en raíces, especialmente útil en cultivos domésticos.
+- **¿Qué sustratos soporta?** Tierra / sustrato liviano, fibra de coco e hidroponía continua (DWC / recirculación 24/7).
+- **¿Por qué usa un techo de 800 g/m²?** Para ofrecer proyecciones realistas acordes a condiciones reales de cultivo doméstico y profesional, evitando cifras infladas de laboratorio.

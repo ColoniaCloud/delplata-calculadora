@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "../features/tools/tools-theme.css";
+
+/* Tipografía de marca (la misma del sitio delplataseeds.com). */
+@theme {
+  --font-sans: var(--font-roboto-condensed), "Roboto Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-display: var(--font-roboto-condensed), "Roboto Condensed", "Arial Narrow", system-ui, sans-serif;
+}
