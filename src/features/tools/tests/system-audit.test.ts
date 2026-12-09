@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { NextRequest } from 'next/server';
-import { POST as calculatePost } from '@/app/calculadora/api/calculate/route';
-import { GET as geneticsGet } from '@/app/calculadora/api/genetics/route';
+import { POST as calculatePost } from '@/app/api/calculate/route';
+import { GET as geneticsGet } from '@/app/api/genetics/route';
 import { middleware } from '@/middleware';
 import { DEL_PLATA_STRAINS } from '@/features/tools/config/genetics-catalog';
 
@@ -185,13 +185,13 @@ describe('Chequeo Integral del Sistema (Cálculos, Resultados, Endpoints y Segur
   });
 
   it('6. Middleware bloquea herramientas de clonado (HTTrack, Wget, python-requests) y diferencia X-Robots-Tag entre portada pública y rutas privadas', () => {
-    const httrackReq = new NextRequest('http://localhost:3001/calculadora/selector-genetica', {
+    const httrackReq = new NextRequest('http://localhost:3001/selector-genetica', {
       headers: { 'user-agent': 'Mozilla/4.5 (compatible; HTTrack 3.0x; Windows 98)' },
     });
     const httrackRes = middleware(httrackReq);
     expect(httrackRes.status).toBe(403);
 
-    const homeReq = new NextRequest('http://localhost:3001/calculadora', {
+    const homeReq = new NextRequest('http://localhost:3001/', {
       headers: { 'user-agent': 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' },
     });
     const homeRes = middleware(homeReq);
@@ -200,7 +200,7 @@ describe('Chequeo Integral del Sistema (Cálculos, Resultados, Endpoints y Segur
       'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
     );
 
-    const browserReq = new NextRequest('http://localhost:3001/calculadora/selector-genetica', {
+    const browserReq = new NextRequest('http://localhost:3001/selector-genetica', {
       headers: { 'user-agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36' },
     });
     const browserRes = middleware(browserReq);

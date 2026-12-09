@@ -260,7 +260,7 @@ export function buildIrrigationShareSummary(
     }
   }
 
-  lines.push('Del Plata Seeds — Suite Agronómica (delplataseeds.com/calculadora)');
+  lines.push('Del Plata Seeds — Suite Agronómica (calculadora.delplataseeds.com)');
 
   return lines.join('\n').trim();
 }

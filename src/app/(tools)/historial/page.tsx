@@ -74,15 +74,15 @@ export default function HistorialPage() {
   const handleLoad = (calc: SavedCalculation) => {
     if (calc.type === 'rendimiento') {
       updateYieldInputs(calc.inputs);
-      router.push('/calculadora/rendimiento');
+      router.push('/rendimiento');
     } else if (calc.type === 'ec_ph') {
       updateEcPhInputs(calc.inputs);
-      router.push('/calculadora/ec-ph');
+      router.push('/ec-ph');
     } else if (calc.type === 'riego') {
       updateIrrigationInputs(calc.inputs);
-      router.push('/calculadora/riego-nutrientes');
+      router.push('/riego-nutrientes');
     } else if (calc.type === 'genetica') {
-      router.push('/calculadora/selector-genetica');
+      router.push('/selector-genetica');
     }
   };
 

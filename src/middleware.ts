@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 // Protección heredada de la suite de calculadoras (ex delplata-tools):
 // bloqueo de scrapers/clonadores, rate limit de su API y X-Robots-Tag
-// (solo la portada /calculadora se indexa). El resto del sitio no se toca.
+// (solo la portada "/" se indexa).
 
 const BLOCKED_BOT_PATTERNS = [
   /httrack/i, /webcopier/i, /teleport/i, /webzip/i, /offline explorer/i, /site ?sucker/i,
@@ -34,7 +34,7 @@ export function middleware(request: NextRequest) {
     return new NextResponse("Acceso denegado: herramienta de extracción automatizada no permitida.", { status: 403 });
   }
 
-  if (pathname.startsWith("/calculadora/api/")) {
+  if (pathname.startsWith("/api/")) {
     const now = Date.now();
     prune(now);
     const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "127.0.0.1";
@@ -49,7 +49,7 @@ export function middleware(request: NextRequest) {
   const response = NextResponse.next();
   response.headers.set(
     "X-Robots-Tag",
-    pathname === "/calculadora" || pathname === "/calculadora/"
+    pathname === "/"
       ? "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
       : "noindex, nofollow, noarchive, noimageindex",
   );
@@ -57,5 +57,6 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/calculadora/:path*"],
+  // Todo menos los assets de Next y los archivos estáticos (íconos, og-image, llms.txt…).
+  matcher: ["/((?!_next/static|_next/image|.*\\.[a-z0-9]+$).*)"],
 };

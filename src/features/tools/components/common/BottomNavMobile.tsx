@@ -10,11 +10,11 @@ export const BottomNavMobile: React.FC = () => {
   const pathname = usePathname();
 
   const items = [
-    { href: '/calculadora/rendimiento', label: 'Rendimiento', shortLabel: 'Cosecha', icon: Calculator },
-    { href: '/calculadora/ec-ph', label: 'EC / pH', shortLabel: 'EC / pH', icon: FlaskConical },
-    { href: '/calculadora/riego-nutrientes', label: 'Riego', shortLabel: 'Riego', icon: Droplets },
-    { href: '/calculadora/selector-genetica', label: 'Genéticas', shortLabel: 'Genéticas', icon: Compass },
-    { href: '/calculadora/historial', label: 'Historial', shortLabel: 'Historial', icon: Bookmark },
+    { href: '/rendimiento', label: 'Rendimiento', shortLabel: 'Cosecha', icon: Calculator },
+    { href: '/ec-ph', label: 'EC / pH', shortLabel: 'EC / pH', icon: FlaskConical },
+    { href: '/riego-nutrientes', label: 'Riego', shortLabel: 'Riego', icon: Droplets },
+    { href: '/selector-genetica', label: 'Genéticas', shortLabel: 'Genéticas', icon: Compass },
+    { href: '/historial', label: 'Historial', shortLabel: 'Historial', icon: Bookmark },
   ];
 
   return (

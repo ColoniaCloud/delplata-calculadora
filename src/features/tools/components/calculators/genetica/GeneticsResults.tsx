@@ -45,7 +45,7 @@ export const GeneticsResults: React.FC<GeneticsResultsProps> = ({
       baseYieldGramsM2: result.strain.baseYieldGramsM2,
       feedingSensitivity: result.strain.feedingSensitivity,
     });
-    router.push('/calculadora/rendimiento');
+    router.push('/rendimiento');
   };
 
   return (
@@ -320,7 +320,7 @@ export const GeneticsResults: React.FC<GeneticsResultsProps> = ({
             if (filteredResults[0]) {
               handleApplyToYield(filteredResults[0]);
             } else {
-              router.push('/calculadora/rendimiento');
+              router.push('/rendimiento');
             }
           }}
           className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#8DDC0B] hover:bg-[#9BE822] text-black font-extrabold text-sm font-sans transition-all shrink-0 shadow-md active:scale-[0.98]"

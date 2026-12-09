@@ -2,9 +2,13 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  // Provisorio: la app sigue montada en /calculadora (se ajusta en el paso 2).
+  // La suite vivía en /calculadora (dentro del storefront). Ahora está en la raíz
+  // del subdominio: las URLs viejas (links compartidos, historial) redirigen.
   async redirects() {
-    return [{ source: "/", destination: "/calculadora", permanent: false }];
+    return [
+      { source: "/calculadora", destination: "/", permanent: true },
+      { source: "/calculadora/:path*", destination: "/:path*", permanent: true },
+    ];
   },
   experimental: {
     optimizePackageImports: ["lucide-react"],

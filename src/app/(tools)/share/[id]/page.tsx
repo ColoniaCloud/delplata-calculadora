@@ -59,17 +59,17 @@ function ShareCalculationContent() {
     if (!calculation) return;
     if (calculation.type === 'rendimiento') {
       updateYieldInputs(calculation.inputs);
-      router.push('/calculadora/rendimiento');
+      router.push('/rendimiento');
     } else if (calculation.type === 'ec_ph') {
       updateEcPhInputs(calculation.inputs);
-      router.push('/calculadora/ec-ph');
+      router.push('/ec-ph');
     } else if (calculation.type === 'riego') {
       updateIrrigationInputs(calculation.inputs);
-      router.push('/calculadora/riego-nutrientes');
+      router.push('/riego-nutrientes');
     } else if (calculation.type === 'genetica') {
-      router.push('/calculadora/selector-genetica');
+      router.push('/selector-genetica');
     } else {
-      router.push('/calculadora');
+      router.push('/');
     }
   };
 
@@ -89,7 +89,7 @@ function ShareCalculationContent() {
           El enlace compartido puede estar incompleto o haber sido eliminado por su autor.
         </p>
         <Button asChild className="min-h-[44px] bg-primary text-primary-foreground font-bold text-sm px-5">
-          <Link href="/calculadora">Ir a las calculadoras</Link>
+          <Link href="/">Ir a las calculadoras</Link>
         </Button>
       </div>
     );

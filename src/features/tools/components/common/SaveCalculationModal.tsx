@@ -176,7 +176,7 @@ export const SaveCalculationModal: React.FC<SaveCalculationModalProps> = ({
                   asChild
                   className="flex-1 min-h-[44px] bg-primary text-primary-foreground text-sm gap-1.5"
                 >
-                  <Link href="/calculadora/historial">
+                  <Link href="/historial">
                     Ver historial <ExternalLink className="w-4 h-4" />
                   </Link>
                 </Button>

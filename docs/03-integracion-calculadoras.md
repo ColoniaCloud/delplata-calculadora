@@ -43,3 +43,19 @@ En producción hay que agregarlas al entorno del deploy (son públicas por dise�
 - **Rate limit:** es en memoria y por instancia. Con varias instancias, moverlo a Redis o Upstash.
 - **Sitemap y `llms.txt`:** el repo tenía su propio `sitemap.ts`. Cuando exista el sitemap del storefront, sumar `/calculadora`.
 - **Firestore → Payload:** el historial de cálculos podría migrar a Payload (colección `calculations`) cuando exista; ver el plan de Payload.
+
+---
+
+## Actualización 2026-12: deploy independiente
+
+La suite volvió a salir del storefront y ahora es este repo
+(`ColoniaCloud/delplata-calculadora`), publicado en
+`https://calculadora.delplataseeds.com` y enlazado desde la tienda WordPress.
+
+- Rutas en la raíz del subdominio (`/rendimiento`, `/api/calculate`…); `BASE_PATH` quedó en `""`.
+  Las URLs `/calculadora/...` redirigen con 308 (permanente) a la raíz.
+- Canonical, Open Graph, JSON-LD, `robots.txt` y `sitemap.xml` salen de `SITE_URL` (`lib/site.ts`).
+- El header de la suite es el principal (`sticky top-0`) y arriba hay una franja
+  "Volver a delplataseeds.com" (UTM `store_bar`).
+- `tools-scope` está en `<body>` para que los portales de Radix hereden los tokens.
+- `scripts/tools/sync_delplata.py` escribe otra vez en `src/features/tools/config` (antes apuntaba a `src/config`).

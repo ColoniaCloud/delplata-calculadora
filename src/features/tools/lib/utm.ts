@@ -4,7 +4,7 @@
  */
 export function appendStoreUtm(
   rawUrl: string | undefined,
-  campaign: 'selector_card' | 'top10_txt' | 'top10_share' | 'pro_modal' = 'selector_card'
+  campaign: 'selector_card' | 'top10_txt' | 'top10_share' | 'pro_modal' | 'store_bar' = 'selector_card'
 ): string {
   const fallback = 'https://delplataseeds.com/';
   const target = rawUrl && rawUrl.trim() ? rawUrl.trim() : fallback;

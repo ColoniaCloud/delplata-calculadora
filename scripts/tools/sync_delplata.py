@@ -333,8 +333,9 @@ if len(strains) == 0:
     raise SystemExit("ERROR: No se descargaron variedades. Se conserva el catálogo existente sin sobrescribir.")
 
 # Rutas relativas al directorio raíz del proyecto (funciona en Mac, Linux y VPS Hostinger)
-project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-config_dir = os.path.join(project_root, "src", "config")
+# El script vive en scripts/tools/, así que la raíz está tres niveles arriba.
+project_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+config_dir = os.path.join(project_root, "src", "features", "tools", "config")
 out_json_path = os.path.join(config_dir, "delplata-seeds-catalog.json")
 
 # Modo incremental (por defecto): preserva las fichas ya curadas y agrega solo productos nuevos de la web

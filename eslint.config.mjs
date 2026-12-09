@@ -24,7 +24,7 @@ const eslintConfig = [
   },
   {
     // Código heredado de delplata-tools: se integró tal cual; deuda de tipado pendiente.
-    files: ["src/features/tools/**", "src/app/calculadora/**"],
+    files: ["src/features/tools/**", "src/app/**"],
     rules: {
       "@typescript-eslint/no-explicit-any": "warn",
       "prefer-const": "warn",

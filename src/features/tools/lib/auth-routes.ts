@@ -1,9 +1,9 @@
 export const PROTECTED_ROUTE_PREFIXES = [
-  '/calculadora/rendimiento',
-  '/calculadora/ec-ph',
-  '/calculadora/riego-nutrientes',
-  '/calculadora/selector-genetica',
-  '/calculadora/historial',
+  '/rendimiento',
+  '/ec-ph',
+  '/riego-nutrientes',
+  '/selector-genetica',
+  '/historial',
 ] as const;
 
 export const POST_LOGIN_REDIRECT_KEY = 'delplata_post_login_redirect';

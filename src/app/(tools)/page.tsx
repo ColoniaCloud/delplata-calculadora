@@ -15,9 +15,9 @@ import {
   Layers,
 } from 'lucide-react';
 import { ProtectedLink } from '@/features/tools/components/common/ProtectedLink';
-import { withBasePath } from '@/features/tools/lib/base-path';
+import { absoluteUrl, STORE_URL } from '@/features/tools/lib/site';
 
-const CANONICAL_URL = 'https://delplataseeds.com/calculadora';
+const CANONICAL_URL = absoluteUrl('/');
 
 const FAQS = [
   {
@@ -60,7 +60,7 @@ export default function DashboardPage() {
       subtitle: 'Estimá la producción de tu cultivo',
       description:
         'Calculá cuántos gramos secos podés obtener en total, por m², por planta y por watt según tu espacio indoor (LED, HPS, CMH) o exterior, macetas y entrenamiento.',
-      href: '/calculadora/rendimiento',
+      href: '/rendimiento',
       icon: Calculator,
       badge: 'Cosecha estimada',
       badgeColor: 'border-[#8DDC0B]/40 text-[#8DDC0B] bg-[#8DDC0B]/10',
@@ -72,7 +72,7 @@ export default function DashboardPage() {
       subtitle: 'Controlá el agua y la solución nutritiva',
       description:
         'Consultá rangos óptimos de EC (mS/cm, ppm 500 y ppm 700) y pH por etapa y sustrato, con ajuste -20% EC en autoflorecientes, análisis de agua dura y guía gradual de pH.',
-      href: '/calculadora/ec-ph',
+      href: '/ec-ph',
       icon: FlaskConical,
       badge: 'Agua y nutrientes',
       badgeColor: 'border-pink-500/40 text-pink-300 bg-pink-500/10',
@@ -84,7 +84,7 @@ export default function DashboardPage() {
       subtitle: 'Organizá cuánto y cada cuánto regar',
       description:
         'Calculá litros por planta, frecuencia según clima y sustrato, y obtené un calendario semanal completo con Biobizz, Plagron, Canna, Advanced Nutrients y Dosis de Seguridad al 65%.',
-      href: '/calculadora/riego-nutrientes',
+      href: '/riego-nutrientes',
       icon: Droplets,
       badge: 'Plan de riego',
       badgeColor: 'border-sky-500/40 text-sky-300 bg-sky-500/10',
@@ -96,7 +96,7 @@ export default function DashboardPage() {
       subtitle: 'Encontrá la variedad ideal para vos',
       description:
         'Compará +250 variedades feminizadas y autoflorecientes según efecto, THC, CBD, perfil de terpenos, aromas y espacio disponible, y enviá tu elegida directo al cálculo de rendimiento.',
-      href: '/calculadora/selector-genetica',
+      href: '/selector-genetica',
       icon: Compass,
       badge: '+250 variedades',
       badgeColor: 'border-purple-500/40 text-purple-300 bg-purple-500/10',
@@ -128,10 +128,10 @@ export default function DashboardPage() {
     '@graph': [
       {
         '@type': 'Organization',
-        '@id': 'https://delplataseeds.com/#organization',
+        '@id': `${STORE_URL}/#organization`,
         name: 'Del Plata Seeds',
-        url: 'https://delplataseeds.com/',
-        logo: `https://delplataseeds.com${withBasePath('/apple-touch-icon.png')}`,
+        url: `${STORE_URL}/`,
+        logo: absoluteUrl('/apple-touch-icon.png'),
       },
       {
         '@type': 'WebApplication',
@@ -329,7 +329,7 @@ export default function DashboardPage() {
         </div>
 
         <ProtectedLink
-          href="/calculadora/historial"
+          href="/historial"
           className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#080C14] hover:bg-zinc-800 border border-zinc-700 text-white text-sm font-sans font-bold rounded-xl transition-all shrink-0"
         >
           <span>Ver historial</span>

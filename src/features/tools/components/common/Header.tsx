@@ -20,10 +20,10 @@ export const Header: React.FC = () => {
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   const navItems = [
-    { href: '/calculadora/rendimiento', label: 'Rendimiento' },
-    { href: '/calculadora/ec-ph', label: 'EC y pH' },
-    { href: '/calculadora/riego-nutrientes', label: 'Riego y Nutrientes' },
-    { href: '/calculadora/selector-genetica', label: 'Genéticas' },
+    { href: '/rendimiento', label: 'Rendimiento' },
+    { href: '/ec-ph', label: 'EC y pH' },
+    { href: '/riego-nutrientes', label: 'Riego y Nutrientes' },
+    { href: '/selector-genetica', label: 'Genéticas' },
   ];
 
   const isCalculatorRoute =
@@ -62,11 +62,11 @@ export const Header: React.FC = () => {
   }, [menuOpen, proModalOpen]);
 
   return (
-    <header className="sticky top-16 z-40 w-full lg:top-[72px] border-b border-zinc-800/80 bg-[#0C0C0E]/95 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 w-full border-b border-zinc-800/80 bg-[#0C0C0E]/95 backdrop-blur-xl">
       {/* Top Navbar */}
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-3">
         {/* Brand & Logo */}
-        <Link href="/calculadora" className="flex items-center gap-2.5 group shrink-0 min-h-[44px]">
+        <Link href="/" className="flex items-center gap-2.5 group shrink-0 min-h-[44px]">
           <div className="w-8 h-8 rounded-lg bg-[#8DDC0B]/15 border border-[#8DDC0B]/30 flex items-center justify-center text-[#8DDC0B] group-hover:scale-105 transition-transform duration-200">
             <Sprout className="w-4 h-4" />
           </div>
@@ -179,7 +179,7 @@ export const Header: React.FC = () => {
 
               {/* 2. Historial */}
               <ProtectedLink
-                href="/calculadora/historial"
+                href="/historial"
                 role="menuitem"
                 onClick={() => setMenuOpen(false)}
                 className={cn(

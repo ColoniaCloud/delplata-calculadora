@@ -124,7 +124,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({ children }) => {
             </button>
 
             <Link
-              href="/calculadora"
+              href="/"
               className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-[#080C14] hover:bg-zinc-800/80 border border-zinc-800 text-zinc-300 hover:text-white text-sm font-sans font-semibold inline-flex items-center justify-center gap-2 transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
