@@ -1,11 +1,11 @@
 /**
- * La suite se sirve en la raíz de su subdominio (calculadora.delplataseeds.com),
- * así que no lleva prefijo. Se conserva el helper por si vuelve a montarse bajo
- * una subruta: alcanza con cambiar BASE_PATH.
+ * La suite vive bajo /calculadora (basePath de next.config.ts). Link y router
+ * agregan el prefijo solos; fetch(), window.location y los <a>/<img> sueltos no,
+ * así que esas rutas pasan por withBasePath.
  */
-export const BASE_PATH = "";
+export const BASE_PATH = "/calculadora";
 
 export function withBasePath(path: string): string {
   const normalized = path.startsWith("/") ? path : `/${path}`;
-  return `${BASE_PATH}${normalized}`;
+  return `${BASE_PATH}${normalized === "/" ? "" : normalized}`;
 }

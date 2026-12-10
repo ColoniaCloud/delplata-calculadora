@@ -2,7 +2,7 @@
 
 > Suite web gratuita de herramientas agronómicas desarrollada por Del Plata Seeds (Argentina) para planificar cultivos en indoor y exterior con modelos realistas, sin números inflados.
 
-- URL pública principal: https://calculadora.delplataseeds.com
+- URL pública principal: https://delplataseeds.com/calculadora
 - Tienda y catálogo oficial: https://delplataseeds.com/
 - Idioma: Español (es-AR)
 - Costo de uso: 100% gratuito (acceso mediante inicio de sesión con Google para habilitar las calculadoras y guardar hasta 20 simulaciones en la nube).

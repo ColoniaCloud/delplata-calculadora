@@ -2,7 +2,8 @@ import { NextResponse, type NextRequest } from "next/server";
 
 // Protección heredada de la suite de calculadoras (ex delplata-tools):
 // bloqueo de scrapers/clonadores, rate limit de su API y X-Robots-Tag
-// (solo la portada "/" se indexa).
+// (solo la portada se indexa). Con basePath, nextUrl.pathname llega sin
+// /calculadora: la portada es "/".
 
 const BLOCKED_BOT_PATTERNS = [
   /httrack/i, /webcopier/i, /teleport/i, /webzip/i, /offline explorer/i, /site ?sucker/i,
@@ -26,6 +27,17 @@ const prune = (now: number) => {
   });
 };
 
+// Detrás del Worker de Cloudflare, Vercel ve la IP de Cloudflare: el Worker manda
+// la del visitante en x-delplata-client-ip. Solo se le cree si trae el secreto
+// compartido (DELPLATA_PROXY_SECRET, cargado en Vercel y en el Worker).
+const PROXY_SECRET = process.env.DELPLATA_PROXY_SECRET;
+
+const clientIp = (request: NextRequest): string => {
+  const viaProxy = PROXY_SECRET && request.headers.get("x-delplata-proxy") === PROXY_SECRET;
+  const proxiedIp = viaProxy ? request.headers.get("x-delplata-client-ip")?.trim() : undefined;
+  return proxiedIp || request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "127.0.0.1";
+};
+
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const ua = request.headers.get("user-agent") ?? "";
@@ -37,7 +49,7 @@ export function middleware(request: NextRequest) {
   if (pathname.startsWith("/api/")) {
     const now = Date.now();
     prune(now);
-    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "127.0.0.1";
+    const ip = clientIp(request);
     const record = ipRateMap.get(ip);
     if (!record || now - record.windowStart > WINDOW_MS) {
       ipRateMap.set(ip, { count: 1, windowStart: now });
@@ -58,5 +70,6 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   // Todo menos los assets de Next y los archivos estáticos (íconos, og-image, llms.txt…).
-  matcher: ["/((?!_next/static|_next/image|.*\\.[a-z0-9]+$).*)"],
+  // "/" aparte: con basePath, el patrón general no cubre la portada (/calculadora).
+  matcher: ["/", "/((?!_next/static|_next/image|.*\\.[a-z0-9]+$).*)"],
 };

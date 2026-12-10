@@ -1,0 +1,10 @@
+# Despliegue: npx wrangler deploy --config cloudflare/wrangler.toml
+# y el secreto: npx wrangler secret put PROXY_SECRET --config cloudflare/wrangler.toml
+name = "delplata-calculadora-proxy"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+routes = [
+  { pattern = "delplataseeds.com/calculadora*", zone_name = "delplataseeds.com" },
+  { pattern = "www.delplataseeds.com/calculadora*", zone_name = "delplataseeds.com" },
+]

@@ -59,3 +59,24 @@ La suite volvió a salir del storefront y ahora es este repo
   "Volver a delplataseeds.com" (UTM `store_bar`).
 - `tools-scope` está en `<body>` para que los portales de Radix hereden los tokens.
 - `scripts/tools/sync_delplata.py` escribe otra vez en `src/features/tools/config` (antes apuntaba a `src/config`).
+
+---
+
+## Actualización 2026-12 (2): delplataseeds.com/calculadora
+
+Para que los links compartidos y el SEO sumen al dominio principal, la suite se
+sirve en `https://delplataseeds.com/calculadora` en vez del subdominio.
+
+- `basePath: "/calculadora"` en `next.config.ts`; `BASE_PATH = "/calculadora"` en
+  `lib/base-path.ts` para `fetch()` y URLs armadas a mano. `SITE_URL` incluye `/calculadora`.
+- Metadata: canonical, Open Graph y JSON-LD con URLs absolutas (`absoluteUrl`);
+  íconos con `withBasePath`. Con basePath, las rutas relativas resolverían contra WordPress.
+- `robots.txt` se quitó: el de `delplataseeds.com` es el de WordPress. El sitemap
+  queda en `/calculadora/sitemap.xml` (sumarlo en Search Console o en el robots de WordPress).
+- Middleware: matcher con `"/"` explícito (si no, no corre en la portada) y la IP
+  del visitante sale de `x-delplata-client-ip` cuando el pedido trae el secreto del Worker.
+- Proxy: `cloudflare/worker.js`, rutas `delplataseeds.com/calculadora*` y
+  `www.delplataseeds.com/calculadora*`. Llama a `https://calculadora.delplataseeds.com`
+  (dominio propio en Vercel, público) con `x-delplata-proxy`, y reescribe los `Location` absolutos.
+- `calculadora.delplataseeds.com` sin ese header → 308 a `delplataseeds.com/calculadora/...`.
+  En Cloudflare ese registro tiene que quedar **DNS only** (nube gris) para que Vercel renueve su certificado.

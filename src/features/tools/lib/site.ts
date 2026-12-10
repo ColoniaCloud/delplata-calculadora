@@ -1,9 +1,11 @@
+import { BASE_PATH } from "./base-path";
+
 /**
- * Dominios de la suite. La calculadora se publica en su propio subdominio y
- * enlaza a la tienda (WordPress) en STORE_URL.
- * NEXT_PUBLIC_SITE_URL permite apuntar a staging o a un preview sin tocar código.
+ * URL pública de la suite: delplataseeds.com/calculadora, servida a través del
+ * Worker de Cloudflare. NEXT_PUBLIC_SITE_URL permite apuntar a staging o a un
+ * preview sin tocar código (incluye el /calculadora).
  */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://calculadora.delplataseeds.com").replace(
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || `https://delplataseeds.com${BASE_PATH}`).replace(
   /\/+$/,
   "",
 );
