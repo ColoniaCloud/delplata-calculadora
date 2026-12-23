@@ -80,3 +80,14 @@ sirve en `https://delplataseeds.com/calculadora` en vez del subdominio.
   (dominio propio en Vercel, público) con `x-delplata-proxy`, y reescribe los `Location` absolutos.
 - `calculadora.delplataseeds.com` sin ese header → 308 a `delplataseeds.com/calculadora/...`.
   En Cloudflare ese registro tiene que quedar **DNS only** (nube gris) para que Vercel renueve su certificado.
+
+### Infraestructura del dominio (desde 2026-12-23)
+
+- DNS de `delplataseeds.com` en Cloudflare (nameservers `nataly`/`steven.ns.cloudflare.com`).
+  Los registros de correo (MX, SPF, DKIM, DMARC) siguen apuntando a Hostinger.
+- `@` y `www` están proxied (nube naranja) y apuntan **directo al servidor de Hostinger**
+  (`93.127.188.164` / `2a02:4780:13:1534:0:1a62:786f:3`). SSL de Cloudflare en modo *Full*.
+- **El CDN de Hostinger está desactivado** y tiene que seguir así: detrás de Cloudflare
+  responde 429 a todo el sitio, porque ve el tráfico llegar desde pocas IPs de Cloudflare.
+  Cloudflare cumple la función de CDN.
+- `calculadora.delplataseeds.com` queda DNS only (nube gris) para que Vercel renueve su certificado.
